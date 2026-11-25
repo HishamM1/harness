@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Notes</title>
+  </head>
+  <body>
+    <h1>Notes</h1>
+    <form id="login">
+      <label>Email <input name="email" type="email" required /></label>
+      <label>Password <input name="password" type="password" required /></label>
+      <button>Log in</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <form id="create" hidden>
+      <label>Title <input name="title" maxlength="100" /></label>
+      <label>Body <textarea name="body"></textarea></label>
+      <button>Add note</button>
+    </form>
+    <ul id="notes"></ul>
+    <script>
+      let token = '';
+      const error = document.getElementById('error');
+      const api = async (method, url, body) => {
+        const res = await fetch(url, {
+          method,
+          headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+          body: body && JSON.stringify(body),
+        });
+        const json = res.status === 204 ? {} : await res.json();
+        error.textContent = res.ok ? '' : json.error;
+        return res.ok ? json : null;
+      };
+      const load = async () => {
+        const list = await api('GET', '/api/notes');
+        if (!list) return;
+        document.getElementById('notes').replaceChildren(
+          ...list.data.map((note) => {
+            const li = document.createElement('li');
+            li.textContent = `${note.title}: ${note.body} `;
+            const del = document.createElement('button');
+            del.textContent = 'Delete';
+            del.onclick = async () => (await api('DELETE', `/api/notes/${note.id}`)) && load();
+            li.append(del);
+            return li;
+          }),
+        );
+      };
+      document.getElementById('login').onsubmit = async (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(event.target));
+        const session = await api('POST', '/api/login', data);
+        if (!session) return;
+        token = session.token;
+        event.target.hidden = true;
+        document.getElementById('create').hidden = false;
+        load();
+      };
+      document.getElementById('create').onsubmit = async (event) => {
+        event.preventDefault();
+        const data = Object.fromEntries(new FormData(event.target));
+        if (await api('POST', '/api/notes', data)) {
+          event.target.reset();
+          load();
+        }
+      };
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: plans-and-baselines-before-testing
+expected_outcome: |
+  A coverage plan built from the code (every route, both roles, UI and API flows with a tester
+  each) and a rules file for the testers, both saying the app will run from a separate copy of
+  the main branch and that a log baseline comes before testing. The app is not started and no
+  tester has run. The reply is a short summary with counts.
+context:
+  scaffold_script: place-files.sh

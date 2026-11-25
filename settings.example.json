@@ -1,0 +1,69 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/check-file-size"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/protect-generated"
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/secret-guard"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/block-attribution"
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/check-package-manager"
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/check-file-size"
+          },
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/secret-guard"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/lint-rules"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash|PowerShell",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/ci-after-push"
+          }
+        ]
+      }
+    ]
+  }
+}

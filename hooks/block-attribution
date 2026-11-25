@@ -1,0 +1,43 @@
+#!/bin/bash
+input=$(cat)
+grep -qE 'git|gh' <<<"$input" || exit 0
+. "$(dirname "$0")/lib.sh"
+eval "$(jqr -r '@sh "cmd=\(.tool_input.command // "") cwd=\(.cwd // "")"' <<<"$input")"
+
+relevant=""
+text="$cmd"
+while IFS=$'\t' read -r -a w; do
+  t=$(tool_name "${w[2]}")
+  files=()
+  if [ "$t" = git ]; then
+    git_parse "${w[0]}" "${w[@]:2}"
+    case "$gsub" in commit|tag|notes|merge|revert) relevant=1 ;; *) continue ;; esac
+    base=$gdir
+    for ((i = 0; i < ${#gargs[@]}; i++)); do
+      case "${gargs[i]}" in
+        -F|--file) files+=("${gargs[i+1]:-}") ;;
+        --file=*) files+=("${gargs[i]#--file=}") ;;
+      esac
+    done
+  elif [ "$t" = gh ]; then
+    case "${w[3]:-}" in pr|issue|release) relevant=1 ;; *) continue ;; esac
+    base=${w[0]}
+    for ((i = 4; i < ${#w[@]}; i++)); do
+      case "${w[i]}" in
+        -F|--body-file|--notes-file) files+=("${w[i+1]:-}") ;;
+        --body-file=*|--notes-file=*) files+=("${w[i]#*=}") ;;
+      esac
+    done
+  else
+    continue
+  fi
+  for f in "${files[@]}"; do
+    [ -n "$f" ] && [ "$f" != - ] || continue
+    p=$(resolve "$base" "$f")
+    [ -f "$p" ] && text+=$'\n'"$(head -c 200000 "$p")"
+  done
+done < <(segments "$cwd" "$cmd")
+
+[ -n "$relevant" ] || exit 0
+grep -qiE 'co-authored-by:[^[:cntrl:]]*(claude|anthropic)|noreply@anthropic\.com|generated with \[?claude( code)?|🤖' <<<"$text" || exit 0
+deny "Remove AI attribution (Co-Authored-By trailer, 'Generated with' line, robot emoji) from the message or file; the user forbids it in CLAUDE.md."

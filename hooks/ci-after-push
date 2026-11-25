@@ -1,0 +1,17 @@
+#!/bin/bash
+input=$(cat)
+grep -q push <<<"$input" || exit 0
+. "$(dirname "$0")/lib.sh"
+eval "$(jqr -r '@sh "agent=\(.agent_id // "") cmd=\(.tool_input.command // "") cwd=\(.cwd // "")"' <<<"$input")"
+[ -n "$agent" ] && exit 0
+
+while IFS=$'\t' read -r -a w; do
+  [ "$(tool_name "${w[2]}")" = git ] || continue
+  git_parse "${w[0]}" "${w[@]:2}"
+  [ "$gsub" = push ] || continue
+  for a in "${gargs[@]}"; do
+    case "$a" in --dry-run|-n|--delete|-d|:*) continue 2 ;; esac
+  done
+  context PostToolUse "Pushed. Watch the CI run to completion now with the Monitor tool (see CLAUDE.md, CI). If it fails because of your change, fix and push; for any other failure, stop and ask the user."
+done < <(segments "$cwd" "$cmd")
+exit 0

@@ -1,0 +1,13 @@
+#!/bin/bash
+file=$(jq -r '.tool_input.file_path // ""' | tr -d '\r' | tr '\\' /)
+name=$(basename "$file")
+case "$name" in
+  composer.lock|package-lock.json|pnpm-lock.yaml|yarn.lock|bun.lock|bun.lockb|uv.lock|poetry.lock|Pipfile.lock|Cargo.lock|go.sum|Gemfile.lock) kind="lockfile; change it through the package manager" ;;
+  *.gen.ts|*.gen.tsx|next-env.d.ts|_ide_helper*.php|.phpstorm.meta.php) kind="generated file; rerun its generator" ;;
+esac
+case "/$file" in
+  */drizzle/meta/*|*/migrations/meta/*) kind="drizzle-kit metadata file; change the schema and rerun drizzle-kit" ;;
+  */generated/prisma/*|*/node_modules/.prisma/*|*/node_modules/@prisma/client/*) kind="generated Prisma client; run prisma generate" ;;
+esac
+[ -n "$kind" ] || exit 0
+jq -n --arg r "$name is a $kind instead of editing it." '{hookSpecificOutput: {hookEventName: "PreToolUse", permissionDecision: "deny", permissionDecisionReason: $r}}'

@@ -1,0 +1,13 @@
+{
+  "nextId": 4,
+  "users": [
+    { "id": 1, "email": "admin@notes.test", "password": "admin-pass-1", "role": "admin" },
+    { "id": 2, "email": "member@notes.test", "password": "member-pass-1", "role": "member" },
+    { "id": 3, "email": "other@notes.test", "password": "other-pass-1", "role": "member" }
+  ],
+  "notes": [
+    { "id": 1, "ownerId": 1, "title": "Release checklist", "body": "Tag, build, announce." },
+    { "id": 2, "ownerId": 2, "title": "Groceries", "body": "Milk, bread." },
+    { "id": 3, "ownerId": 3, "title": "Private plan", "body": "Only for me." }
+  ]
+}

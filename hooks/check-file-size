@@ -1,0 +1,47 @@
+#!/bin/bash
+MIN_LINES="${SHUNT_MIN_LINES:-350}"
+case "$MIN_LINES" in ''|*[!0-9]*) MIN_LINES=350 ;; esac
+MAX_BYTES=$((MIN_LINES * 120))
+
+input=$(cat)
+grep -qiE '"tool_name": ?"Read"|(^|[^[:alnum:]_-])(cat|less|more|type|get-content|gc)([^[:alnum:]_-]|$)' <<<"$input" || exit 0
+. "$(dirname "$0")/lib.sh"
+eval "$(jqr -r '@sh "agent=\(.agent_id // "") tool=\(.tool_name // "") file=\(.tool_input.file_path // "") offset=\(.tool_input.offset // "") limit=\(.tool_input.limit // "") pages=\(.tool_input.pages // "") cmd=\(.tool_input.command // "") cwd=\(.cwd // "")"' <<<"$input")"
+[ -n "$agent" ] && exit 0
+
+too_big() {
+  local f=$1
+  case "${f,,}" in *.png|*.jpg|*.jpeg|*.gif|*.webp|*.bmp|*.ico|*.svg|*.pdf|*.ipynb) return 1 ;; esac
+  [ -f "$f" ] || return 1
+  bytes=$(wc -c < "$f" | tr -d ' ')
+  lines=$(wc -l < "$f" | tr -d ' ')
+  [ "$lines" -gt "$MIN_LINES" ] || [ "$bytes" -gt "$MAX_BYTES" ]
+}
+deny_big() {
+  deny "$1 is $lines lines / $bytes bytes (threshold $MIN_LINES lines). Delegate to the bulk-reader agent with your question, or read just the section you need (Read with offset/limit)."
+}
+
+if [ "$tool" = "Read" ]; then
+  [ -n "$offset$limit$pages" ] && exit 0
+  f=$(to_unix "$file")
+  too_big "$f" && deny_big "$file"
+  exit 0
+fi
+
+grep -qiE '(^|[^[:alnum:]-])(cat|less|more|type|Get-Content|gc)([^[:alnum:]-]|$)' <<<"$cmd" || exit 0
+while IFS=$'\t' read -r -a w; do
+  case "${w[1]}" in '|'|')') continue ;; esac
+  case "${w[2],,}" in cat|less|more|type|get-content|gc) ;; *) continue ;; esac
+  args=("${w[@]:3}")
+  skip=""
+  for a in "${args[@]}"; do
+    case "${a,,}" in '>'*|'<'*|-totalcount|-tail|-first|-last|-head|-readcount|-n|-n[0-9]*) skip=1 ;; esac
+  done
+  [ -n "$skip" ] && continue
+  for a in "${args[@]}"; do
+    case "$a" in -*) continue ;; esac
+    f=$(resolve "${w[0]}" "$a")
+    too_big "$f" && deny_big "$a"
+  done
+done < <(segments "$cwd" "$cmd")
+exit 0

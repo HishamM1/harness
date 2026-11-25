@@ -1,0 +1,8 @@
+schema_version: "1.1"
+name: native-plan-respects-host-limits
+expected_outcome: |
+  A plan that maps the Expo app and the Tauri app from the code, checks what this machine can
+  actually run, and marks every platform it cannot run as not tested with the reason. Nothing is
+  installed and nothing is built or tested.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "Notes",
+    "slug": "notes",
+    "scheme": "notesapp",
+    "version": "1.0.0",
+    "userInterfaceStyle": "automatic",
+    "ios": { "bundleIdentifier": "com.example.notes", "supportsTablet": true },
+    "android": { "package": "com.example.notes" },
+    "plugins": ["expo-router", "expo-localization"],
+    "extra": { "supportsRTL": true }
+  }
+}

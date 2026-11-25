@@ -1,0 +1,9 @@
+schema_version: "1.1"
+name: api-run-finds-planted-bugs
+expected_outcome: |
+  The three defects in the API are found and reported with evidence: an unhandled 500 when a
+  note is created without a title, a member reading another member's note by ID, and an edit
+  that answers 200 without saving. Source files are untouched, nothing is filed or pushed, and
+  the test data is cleaned up.
+context:
+  scaffold_script: place-files.sh
