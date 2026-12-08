@@ -40,13 +40,16 @@ Code; treat other orchestrators as designed-for, not yet proven.
 
 These checks do not prove that a headless write will be approved. In `--print` mode, Antigravity
 cannot prompt for a write permission and may auto-deny it. The relay detects that denial instead of
-reporting completion.
+reporting completion. Whenever you hand the human a write-run command, say both of these in the same
+reply: a headless run may auto-deny writes, and the fix (`--dangerously-skip-permissions`) needs their
+explicit OK first.
 
 ## Choose the implementer model
 
 `agy` has a configured default model, so `--model` is optional. Use it when the human has a preferred
 Antigravity model label for the task. Otherwise let Antigravity use its own current default rather than
-guessing.
+guessing. If the human's instructions say to omit `--model`, leave it out of every command you write or
+suggest, even as an optional line.
 
 ## The loop
 

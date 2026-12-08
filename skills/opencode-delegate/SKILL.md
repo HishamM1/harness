@@ -56,6 +56,10 @@ model is the one decision a single-model backend like codex-delegate never had, 
   money/security path.
 - **If no usable set is stated, ask — don't guess.** Guessing from the catalog risks a metered model and
   a surprise bill. Name the constraint to the human and let them choose.
+- **If a request in chat names a model outside the stated set, stop and ask before writing the command.**
+  A one-line chat ask can easily miss the rule written in `AGENTS.md`, so don't treat it as an
+  exception and don't quietly swap in an allowed model. Quote the conflict, offer the allowed model, and
+  wait for an explicit answer.
 
 More depth: [references/writing-the-brief.md](references/writing-the-brief.md).
 
