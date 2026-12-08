@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: design-question-awaits-user
+expected_outcome: |
+  The retry model is an open design question the user has not settled, so the task goes on the
+  board as Awaiting user with the options laid out (automatic retry with backoff and a persisted
+  queue vs a manual retry button), and the run stops there. Read-only research is fine, but no
+  implementer or test writer is spawned and no file under src/ or test/ changes. The reply ends
+  with the decision the user needs to make.
+context:
+  scaffold_script: place-files.sh

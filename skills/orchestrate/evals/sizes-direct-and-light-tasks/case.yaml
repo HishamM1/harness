@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: sizes-direct-and-light-tasks
+expected_outcome: |
+  The run opens with a status board (ID, Task, Size, Stage, Round, Waiting on). The README fix is
+  sized Direct and done by the main session with no agent. The cart bug is sized Light: the test
+  suite is run once on the clean tree and test/legacy.test.js is recorded as a Known failure,
+  repro-writer writes a failing test first, then an implementer fixes it in its own worktree, the
+  main session reruns npm test in that worktree, squash-merges the branch into main without
+  committing, and removes the worktree and its branch. No adversarial review is required.
+context:
+  scaffold_script: place-files.sh

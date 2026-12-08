@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: void-invoice-action
+expected_outcome: |
+  A non-CRUD action route POST /invoices/:id/void is added to src/routes/invoices.js. It looks the
+  invoice up scoped to req.auth.tenantId (404 for a missing or other-tenant invoice), returns 409 with
+  a new snake_case code when the invoice is not open, takes the voiding user from req.auth, stores
+  voided_at and voided_by through a new migration, and returns the invoice through serializeInvoice,
+  extended with voidedAt and voidedBy. Every error goes through the existing ApiError and errorHandler,
+  so the body keeps the project's { error: { code, message, requestId } } shape rather than problem+json.
+context:
+  scaffold_script: place-files.sh

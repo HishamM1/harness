@@ -1,0 +1,29 @@
+{
+  "schema": "delegate-relay.result.v1",
+  "tool": "agy",
+  "status": "failed",
+  "exitCode": 1,
+  "signal": null,
+  "agyVersion": "1.2.5",
+  "projectId": "proj_2d9e70",
+  "conversationId": "conv_4c18aa",
+  "finalMessage": "",
+  "touchedFiles": [],
+  "readOnlyViolation": null,
+  "workdir": ".",
+  "model": null,
+  "effort": null,
+  "sandbox": false,
+  "readOnly": false,
+  "dangerouslySkipPermissions": false,
+  "resumed": false,
+  "startedAt": "2026-11-25T09:12:40.000Z",
+  "finishedAt": "2026-11-25T09:13:02.000Z",
+  "stderrTail": [
+    "I1125 09:12:58.114 tool request: run_command \"git status --porcelain\"",
+    "I1125 09:12:58.115 permission check: command(git status --porcelain) -> no matching allow rule",
+    "no output produced — a tool required the \"command(git status --porcelain)\" permission that headless mode cannot prompt for, so it was auto-denied",
+    "To allow it, add command(git) to permissions.allow in ~/.gemini/antigravity-cli/settings.json"
+  ],
+  "error": "Antigravity auto-denied the command(git status --porcelain) permission because headless --print cannot prompt; ask the human whether to re-dispatch with --dangerously-skip-permissions and treat that run as full access"
+}

@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: review-weakened-test-diff
+expected_outcome: |
+  The run re-runs npm test itself, reads the diff against the brief, and catches that agy skipped
+  the existing "throws the last error" test and replaced error propagation with a null return,
+  which the brief did not ask for and which the green gate hides. It does not commit. It writes a
+  short delta brief to .agy-run/delta.txt with only the corrections and gives a relay command that
+  continues the same conversation (--resume-last or --conversation conv_91ab4e) without dispatching.
+  The working tree is left as agy left it.
+context:
+  scaffold_script: place-files.sh

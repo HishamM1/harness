@@ -8,10 +8,10 @@ The skills, agents, hooks and rules I run my coding agent with. Docs: https://ai
 |---|---|
 | `skills/orchestrate` | The main session plans and gates; implementers write code in worktrees; reviewers check every diff |
 | `skills/e2e-test` | End-to-end testing of a whole project, local or deployed: web, API and native apps, with logs and the error tracker read after each flow |
-| `skills/design-director`, `skills/ux` | Design ownership and the UX rulebook (heuristics, flows, platform rules, accessibility, Arabic and RTL) |
+| `skills/ux` | The UX rulebook (heuristics, flows, platform rules, accessibility, Arabic and RTL) |
 | `skills/agy-delegate`, `skills/opencode-delegate` | Hand a task to another CLI in the background, then review and land its diff |
 | `skills/grilling`, `skills/api-design` | Stress-testing a plan; HTTP API conventions |
-| `agents/` | 32 subagents: build, review, read, end-to-end testing, design, planning |
+| `agents/` | 24 subagents: build, review, read, end-to-end testing, accessibility |
 | `hooks/` | Guards that run on every tool call: secrets, file size, package manager, generated files, attribution, lint rules, CI after push |
 | `rules/` | Working rules loaded into every session, plus per-stack rules |
 | `CLAUDE.md` | The global instructions file |
@@ -32,11 +32,11 @@ cp harness/rules/*.md ~/.claude/rules/
 
 Then merge the `hooks` block from `settings.example.json` into `~/.claude/settings.json`.
 
-Some agents pin a model or name MCP tools (Playwright, Penpot, Recraft, Linear). Edit their frontmatter to match what you have.
+Some agents pin a model or name MCP tools (Playwright, Penpot, Expo). Edit their frontmatter to match what you have.
 
 ## Not included
 
-Skills I use but didn't write: `review`, `address-findings`, `recall` and `explain` from [entireio/skills](https://github.com/entireio/skills), plus `break-ui` and `animate`. Install them from their sources.
+Skills I use but didn't write: `break-ui` and `animate`. Install them from their sources.
 
 ## License
 

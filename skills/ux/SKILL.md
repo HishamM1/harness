@@ -1,6 +1,6 @@
 ---
 name: ux
-description: The UX reference library and workflows - heuristics and laws, IA and navigation, user flows and their states, interaction patterns (forms, lists, onboarding, auth, notifications, permissions, paywalls, settings, collaboration, offline), UX writing, iOS/Android/web platform rules, WCAG 2.2 accessibility, Arabic and RTL, Middle East markets, AI and voice features, App Store/Play and children's-privacy rules, research methods, and a review checklist. Use it to review the UX of an existing screen or flow, to plan a flow quickly, to check a planned UI before building it, or as the rulebook for design-director and the UX architect, critic and accessibility agents. Use it whenever the user asks about UX, usability, user flows, empty/error/loading states, navigation, information architecture, onboarding, forms, or "is this a good experience", even if they don't say "UX".
+description: The UX reference library and workflows - heuristics and laws, IA and navigation, user flows and their states, interaction patterns (forms, lists, onboarding, auth, notifications, permissions, paywalls, settings, collaboration, offline), UX writing, iOS/Android/web platform rules, WCAG 2.2 accessibility, Arabic and RTL, Middle East markets, AI and voice features, App Store/Play and children's-privacy rules, research methods, and a review checklist. Use it to review the UX of an existing screen or flow, to plan a flow quickly, to check a planned UI before building it, or as the rulebook for the accessibility agent. Use it whenever the user asks about UX, usability, user flows, empty/error/loading states, navigation, information architecture, onboarding, forms, or "is this a good experience", even if they don't say "UX".
 ---
 
 The UX rulebook for every product in this workspace. It holds the rules; the modes below say how to use them. Read only the references the task needs.
@@ -27,8 +27,6 @@ All in `~/.claude/skills/ux/references/`:
 | `resources.md` | Primary sources to cite or to settle a disagreement |
 
 Mobile and web: every rule applies to both unless it's labeled. Single-platform rules sit in their own sections (`ia-and-navigation.md` 3 mobile and 4 web, `accessibility.md` 4 built web and 5 built mobile, `platform.md` iOS, Android and Web) or start with "Mobile:" or "Web:". When reviewing or planning one surface, skip the other's sections; for a product with both, check each flow on both, since the same job often needs a different layout (a sheet on mobile, a side panel on web).
-
-Visual rules (color, type, layout, motion, design system, brand) live in `~/.claude/skills/design-director/references/`.
 
 ## Modes
 
@@ -58,26 +56,24 @@ Each finding is concrete: what the user sees or can't do, the rule it breaks (`h
 
 ### Plan a flow quickly
 
-"Plan the invite flow", "what screens do we need for account deletion". For a lightweight plan inline, outside the design-director workflow.
+"Plan the invite flow", "what screens do we need for account deletion". For a lightweight plan inline.
 
 1. Read the code and backend for what exists, as in a review; note gaps instead of inventing endpoints.
 2. Read `ux-flows.md`, the matching `patterns.md` sections, and `accessibility.md` section 2.
-3. Output:
+3. Output all five items below, in this order, even when one is a single line:
    - The job the flow serves and its success event.
    - A step table: step, screen, user action, system response, and what happens on error, offline, empty, permission denied, and interruption. Mark undo points.
    - A Mermaid diagram when the flow branches.
    - The screen list with the states each needs.
    - Gaps (backend or app) and open decisions, each with your recommendation.
 
-When the request is for a whole app or surface, a redesign, or anything to be recorded in Linear and Penpot, use the `design-director` skill, which runs `mobile-ux-architect` and `web-ux-architect` with these references.
-
 ### Check before building
 
-"I'm about to build the settings screen", or a spec or Linear issue for a UI feature that hasn't been coded yet. Run `review-checklist.md` against the spec or issue, and return the missing states, rules and copy as a short list the implementation must cover, written as acceptance criteria. Keep it to what changes the build; don't redesign.
+"I'm about to build the settings screen", or a spec or Linear issue for a UI feature that hasn't been coded yet. Run `review-checklist.md` against the spec or issue, and return the missing states, rules and copy as a short list the implementation must cover, written as acceptance criteria. Keep it to what changes the build. Return only the acceptance-criteria list: no new layouts, screens, or reworked flows. If the spec's design itself looks wrong, add one line saying so for the user to decide.
 
 ### Reference
 
-Under `design-director`, or from an agent prompt: read the file the task points to and apply it. Agents get absolute paths to these files in their prompts.
+From an agent prompt: read the file the task points to and apply it. Agents get absolute paths to these files in their prompts.
 
 ## Keep it current
 

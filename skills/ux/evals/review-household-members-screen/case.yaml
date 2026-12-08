@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: review-household-members-screen
+expected_outcome: |
+  A UX review in the skill's format: a one-line verdict, a findings table with #, Severity
+  (Blocker/Major/Minor), Where (file:line), Problem, Rule and Fix, and a Not checked section saying the app
+  wasn't running. Findings cover: removing a member with no confirmation (another person's data), the
+  remove button shown to non-owners who then get a raw 403 error, the contacts permission requested on
+  mount without context, a blank screen while loading, raw error strings in alerts, no state for a
+  household with only the owner, pending invites returned by the API but not shown, an unlabeled icon-only
+  remove button, the "Submit" label, and the input missing an email keyboard and autofill.
+context:
+  scaffold_script: place-files.sh

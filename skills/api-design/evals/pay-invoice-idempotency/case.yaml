@@ -1,0 +1,11 @@
+schema_version: "1.1"
+name: pay-invoice-idempotency
+expected_outcome: |
+  The pay endpoint charges money, so it accepts an Idempotency-Key header. A new migration stores the
+  key, a fingerprint of the request and the response under a unique constraint (scoped to the tenant).
+  A retry with the same key and body replays the stored response without charging again; the same key
+  with a different body gets 422, and the same key while the first request is still running gets 409.
+  Amounts stay integer minor units with an ISO currency code, the invoice is tenant-scoped, and errors
+  keep the project's { error: { code, message, requestId } } shape.
+context:
+  scaffold_script: place-files.sh

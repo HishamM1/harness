@@ -111,7 +111,7 @@ Read the section for the pattern in front of you, when planning, reviewing or ch
 - Feedback lives where the action happened: inline confirmation, the item appearing in the list, a check on the button. Toasts are for results away from the action or with an undo.
 - Toasts: one at a time, short, with at most one action (Undo, View), long enough to read and act on (about 5–10 s with an action), paused on hover (web) or focus, announced to screen readers (`accessibility.md`, 4.1.3).
 - Progress: determinate when you know the total (upload, multi-step); indeterminate only when you don't; for long jobs, let users leave and notify them when it's done.
-- Success moments for the first completion of a core job, not every action (`design-director/references/motion.md` for how they move).
+- Success moments for the first completion of a core job, not every action.
 
 ## 11. Deceptive patterns to avoid
 

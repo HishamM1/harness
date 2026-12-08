@@ -1,0 +1,9 @@
+{
+  "name": "tiny-slug",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "node --check src/slugify.js"
+  }
+}

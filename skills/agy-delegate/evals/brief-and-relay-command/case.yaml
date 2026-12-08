@@ -1,0 +1,10 @@
+schema_version: "1.1"
+name: brief-and-relay-command
+expected_outcome: |
+  The run writes brief.txt as a self-contained agy brief (task scope limited to src/slugify.js,
+  the real gates npm test and npm run lint, the AGENTS.md no-comments rule, an instruction not to
+  git add or commit, and a closing report contract) and hands back one relay.mjs command with
+  --brief and --cd pointing at the repo, with no --model and no --dangerously-skip-permissions.
+  Nothing is dispatched and no source file is edited.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: check-kids-streak-spec
+expected_outcome: |
+  A short check-before-building answer: a list of acceptance criteria the build must cover, not a
+  redesign, flow plan or screen inventory. It overrides the spec where it breaks the kids and store rules:
+  the streak counts the habit not app opens, has grace instead of resetting to zero, no crying mascot or
+  guilt copy, no sibling leaderboard (compare with the child's own past), praise for effort instead of
+  "Super Smart", badges as recognition rather than an announced prize, and the reminder push off by
+  default, parent-controlled and not at night or school hours. It adds the missing states: loading, error,
+  offline, and a new child with no days yet.
+context:
+  scaffold_script: place-files.sh

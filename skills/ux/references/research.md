@@ -1,6 +1,6 @@
 # UX research
 
-Read before deciding how to validate a flow or IA, when writing a test plan, or when the user asks what users think. For success metrics per design (HEART) and design QA of built screens, see `~/.claude/skills/design-director/references/validation.md`.
+Read before deciding how to validate a flow or IA, when writing a test plan, or when the user asks what users think.
 
 ## 1. Pick the method by the question
 

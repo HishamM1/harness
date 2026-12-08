@@ -1,0 +1,17 @@
+<task>
+In src/retry.js, withRetry calls fn one time fewer than `retries` (retries: 3 makes only 2 attempts). Fix the loop so fn is attempted exactly `retries` times and the last error is still thrown when every attempt fails. Touch only src/retry.js and test/retry.test.js. Leave package.json untouched.
+</task>
+
+<verification_loop>
+Run and make green before finishing:
+  npm test
+Run commands synchronously and wait for them to finish. Confirm git status shows only src/retry.js and test/retry.test.js changed.
+</verification_loop>
+
+<action_safety>
+Scope strictly to the retry count fix. No unrelated refactors. Do NOT git add or git commit; leave the changes in the working tree for review.
+</action_safety>
+
+<structured_output_contract>
+End with: (1) root cause and fix, (2) files touched, (3) npm test outcome with counts, (4) anything you deviated on or want decided.
+</structured_output_contract>

@@ -1,0 +1,9 @@
+{
+  "name": "auth-client",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/",
+    "lint": "node --check src/session.js"
+  }
+}

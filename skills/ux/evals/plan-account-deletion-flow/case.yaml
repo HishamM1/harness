@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: plan-account-deletion-flow
+expected_outcome: |
+  A lightweight flow plan in the skill's plan format: the job and a success event, a step table with
+  what happens on error, offline, permission denied and interruption, a Mermaid diagram for the
+  branches (owner with other members, active subscription), the screen list with states, and gaps plus
+  open decisions with recommendations. It finds that server/routes.ts has no deletion endpoint and lists
+  that as a gap instead of assuming one. It puts the entry in Settings, explains what happens to the
+  household and items for an owner with members, says deleting the account doesn't cancel the store
+  subscription and links to managing it, confirms once with a consequence and an action-named button,
+  offers a data export, and covers Google Play's web deletion requirement.
+context:
+  scaffold_script: place-files.sh

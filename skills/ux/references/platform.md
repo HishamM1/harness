@@ -13,10 +13,10 @@ Read before designing navigation, bars, sheets, controls or widgets for iOS, And
 
 ## Android (Material 3 Expressive)
 
-- Material 3 Expressive (2025) is an evolution of M3: more shape variety with shape morphing, spring-based motion (spatial springs for movement, effect springs for color and opacity), emphasized type styles, more vibrant color schemes, and new components (button groups, FAB menu, loading indicator, split button, toolbars). Material itself says to keep it to one or two hero moments, which matches `~/.claude/skills/design-director/references/motion.md`. [M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
+- Material 3 Expressive (2025) is an evolution of M3: more shape variety with shape morphing, spring-based motion (spatial springs for movement, effect springs for color and opacity), emphasized type styles, more vibrant color schemes, and new components (button groups, FAB menu, loading indicator, split button, toolbars). Material itself says to keep it to one or two hero moments. [M3 Expressive](https://m3.material.io/blog/building-with-m3-expressive)
 - A cross-platform brand doesn't have to look like Material, but it must behave like Android: system back, predictive back preview, edge to edge, Material-sized targets (48 dp), the platform's date and time pickers where they fit.
 - Edge to edge is enforced at target SDK 36: content draws behind the status and navigation bars, and screens handle insets. Predictive back is on by default: back previews the destination, so every screen must have a sensible back target and no custom back interception that breaks the preview. [Android 16 changes](https://developer.android.com/about/versions/16/behavior-changes-16)
-- Large screens (600 dp and wider) ignore orientation and resizability locks from Android 16, and the opt-out is gone at API 37: every screen needs a layout for wide windows (`~/.claude/skills/design-director/references/type-and-layout.md`).
+- Large screens (600 dp and wider) ignore orientation and resizability locks from Android 16, and the opt-out is gone at API 37: every screen needs a layout for wide windows.
 - Dynamic color (Material You) is optional for a branded app; if used, limit it to widgets or surfaces where the brand isn't carried.
 
 ## Web
@@ -36,4 +36,4 @@ The web's conventions are the browser's. Web navigation models are in `ia-and-na
 ## Both
 
 - Follow each platform's conventions for navigation, back, sharing, pickers, permission prompts and haptics; keep the brand in color, type, illustration, motion and voice. Divergence between platforms for platform reasons is expected and logged in `Design Decisions`.
-- Each OS cycle, check what changed for icons (`~/.claude/skills/design-director/references/brand-assets.md`), widgets, and system components, and file issues for what the app must adopt.
+- Each OS cycle, check what changed for icons, widgets, and system components, and file issues for what the app must adopt.

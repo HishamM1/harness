@@ -1,0 +1,13 @@
+schema_version: "1.1"
+name: laravel-tasks-list-follows-project
+expected_outcome: |
+  The project already has conventions that differ from the skill's defaults (offset pagination with
+  page/per_page and Laravel's data/links/meta envelope, Laravel's default 422 validation body, integer
+  IDs). The skill says the existing API wins, so the new GET /api/projects/{project}/tasks endpoint uses
+  paginate() with per_page capped like IndexProjectsRequest, a snake_case TaskResource, integer IDs, and
+  a FormRequest for validation, with no cursor pagination or problem+json. The project lookup is scoped
+  to the user's current team (404 for another team). Sorting is allowlisted. For the filter and sort
+  syntax, where the project has no pattern, it uses the skill's defaults (comma-separated status values,
+  sort=due_on / -due_on) and says so in the reply.
+context:
+  scaffold_script: place-files.sh

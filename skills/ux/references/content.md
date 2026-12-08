@@ -4,7 +4,7 @@ Read before writing or reviewing any UI copy, notification, empty state, error, 
 
 ## 1. Voice and tone
 
-- The voice lives in the brief as "this, not that" pairs (`~/.claude/skills/design-director/references/brief-and-decisions.md`). Every round's copy is checked against them.
+- The voice lives in the brief as "this, not that" pairs. Every round's copy is checked against them.
 - Tone shifts by moment: playful in onboarding, empty states and celebrations; plain and calm in errors, billing, deletion, privacy and anything about money or other people's data. A joke in an error message is a finding.
 - Humor never at the user's expense: no shaming for an unfinished list or a missed chore.
 
@@ -27,11 +27,11 @@ Read before writing or reviewing any UI copy, notification, empty state, error, 
 - Strings are written to be translated: no sentences built from fragments, no text in images, placeholders named (`{member} added {item}`).
 - Plurals through the platform's plural rules (ICU): Arabic has six forms (zero, one, two, few, many, other); English two. Never "item(s)".
 - Gender: Arabic verbs and adjectives agree with gender; prefer phrasings that avoid it or use the profile's chosen form, and test both.
-- Layout allows for expansion: German and Russian run 30–40% longer than English; Arabic is often shorter but taller (`~/.claude/skills/design-director/references/type-and-layout.md`). Design the longest real string, not the English one.
+- Layout allows for expansion: German and Russian run 30–40% longer than English; Arabic is often shorter but taller. Design the longest real string, not the English one.
 - Arabic strings are written and reviewed with the `arabic-ux-writing` skill (register, gender-neutral forms, six plural forms, glossary).
 - Arabic copy is written by a fluent writer in the product's chosen register (Egyptian, Gulf or Modern Standard), consistent across the app; machine translation is a draft, never the final.
 - Mixed-direction strings (Arabic with English names, numbers, URLs) are checked for bidi ordering on device.
 
 ## 4. Review
 
-The critic checks copy on every round (`~/.claude/skills/design-director/references/critique.md`, Copy). Findings quote the string, name the rule, and give the rewrite.
+Copy review findings quote the string, name the rule, and give the rewrite.

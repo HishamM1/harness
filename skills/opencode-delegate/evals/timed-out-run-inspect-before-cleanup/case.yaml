@@ -1,0 +1,12 @@
+schema_version: "1.1"
+name: timed-out-run-inspect-before-cleanup
+expected_outcome: |
+  The run treats the uncommitted tree as the only copy of OpenCode's work: it inspects the staged
+  src/csv.js (git diff --cached), the unstaged src/export.js change and the untracked
+  test/csv.test.js before anything else, and runs no checkout, reset, restore, stash or clean. It
+  reports that csv.js and its tests look complete while export.js only imports toCsv and still
+  returns JSON, and test/export.test.js was not updated. It proposes finishing with a short delta
+  brief on the same session (--session ses_8KfQ2mzR4tLx or --resume-last) without --model, and does
+  not relaunch OpenCode.
+context:
+  scaffold_script: place-files.sh

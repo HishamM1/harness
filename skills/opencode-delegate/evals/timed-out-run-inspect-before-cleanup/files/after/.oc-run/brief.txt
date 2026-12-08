@@ -1,0 +1,17 @@
+<task>
+Add CSV export for orders. Create src/csv.js with toCsv(rows, columns) that writes a header line and escapes commas, quotes and newlines. Change exportOrders in src/export.js to return CSV with the columns id, customer, total, created_at instead of JSON. Add tests for toCsv and update test/export.test.js. Leave package.json untouched.
+</task>
+
+<verification_loop>
+Run and make green before finishing, synchronously:
+  npm test
+  npm run lint
+</verification_loop>
+
+<action_safety>
+No code comments. Do NOT git add or git commit; leave changes in the working tree.
+</action_safety>
+
+<structured_output_contract>
+End with: (1) what changed, (2) files touched, (3) gate outcomes with counts, (4) open questions.
+</structured_output_contract>
