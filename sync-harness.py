@@ -14,6 +14,7 @@ CODEX = H / ".codex"
 OPENCODE = H / ".config" / "opencode"
 GEMINI = H / ".gemini"
 SKIP_MCP = {"laravel-boost"}
+STATE = H / ".agents" / ".harness-sync.json"
 
 RULE_SUBS = [
     (
@@ -69,13 +70,11 @@ AGENT_SUBS = [
     ),
     (
         (
-            "- Web (Playwright): screenshots at 375\u00d7812 and 1440\u00d7900, in light and dark (`browser_emulate_media`). "
-            "Collect `browser_console_messages` and failed `browser_network_requests`."
+            "- Web (Playwright): screenshots at 375\u00d7812 and 1440\u00d7900, in light and dark (`browser_emulate_media`)."
         ),
         (
             "- Web: use the available browser automation tools or browser skill to capture screenshots at 375 x 812 and 1440 x 900 "
-            "in light and dark. Collect console errors and failed network requests when the tooling supports them; "
-            "report checks the available tooling cannot perform."
+            "in light and dark; report checks the available tooling cannot perform."
         ),
     ),
     (
@@ -122,6 +121,26 @@ def write(path, text):
     if not path.exists() or read(path) != text:
         path.write_text(text, encoding="utf-8", newline="\n")
         print("wrote", path)
+
+
+def load_state():
+    return json.loads(read(STATE)) if STATE.is_file() else {"agents": [], "mcp": {}}
+
+
+def drop_toml_tables(text, table, names):
+    out, skip = [], False
+    for line in text.splitlines(keepends=True):
+        header = re.match(r"\[([^\[\]]+)\]\s*$", line)
+        if header:
+            path = header.group(1).replace('"', "").split(".")
+            skip = path[0] == table and len(path) > 1 and path[1] in names
+            if skip and len(path) == 2:
+                print(f"codex - [{table}.{path[1]}]")
+        if not skip:
+            out.append(line)
+    result = "".join(out)
+    tomllib.loads(result)
+    return result
 
 
 def frontmatter(text):
@@ -186,7 +205,26 @@ def agents():
         }
 
 
-def sync_agents():
+def prune_agents(previous, current):
+    stale = set(previous) - current
+    for name in sorted(stale):
+        for path in (
+            CODEX / "agents" / f"{name}.toml",
+            OPENCODE / "agents" / f"{name}.md",
+            GEMINI / "config" / "agents" / f"{name}.md",
+        ):
+            if path.exists():
+                path.unlink()
+                print("removed", path)
+    if stale:
+        config = read(CODEX / "config.toml")
+        write(CODEX / "config.toml", drop_toml_tables(config, "agents", stale))
+
+
+def sync_agents(state):
+    names = {agent["name"] for agent in agents()}
+    prune_agents(state["agents"], names)
+    state["agents"] = sorted(names)
     config = read(CODEX / "config.toml")
     registered = set(tomllib.loads(config).get("agents", {}))
     additions = ""
@@ -250,7 +288,15 @@ def sync_dotagents():
             write(target / name, read(file))
 
 
-def sync_skills():
+def remove_tree(path):
+    shutil.rmtree(
+        path,
+        onexc=lambda func, path, _: (os.chmod(path, stat.S_IWRITE), func(path)),
+    )
+
+
+def sync_skills(state):
+    copied = set()
     for skill in sorted((CLAUDE / "skills").iterdir()):
         if not (skill / "SKILL.md").is_file():
             continue
@@ -268,12 +314,16 @@ def sync_skills():
         ):
             continue
         if target.exists():
-            shutil.rmtree(
-                target,
-                onexc=lambda func, path, _: (os.chmod(path, stat.S_IWRITE), func(path)),
-            )
+            remove_tree(target)
         shutil.copytree(skill, target)
+        copied.add(skill.name)
         print("copied skill", skill.name)
+    for name in sorted(set(state.get("skills", [])) - copied):
+        target = H / ".agents" / "skills" / name
+        if target.is_dir() and not target.is_symlink() and not (CLAUDE / "skills" / name).exists():
+            remove_tree(target)
+            print("removed skill", name)
+    state["skills"] = sorted(copied)
 
 
 def claude_mcp():
@@ -327,10 +377,20 @@ def known(existing):
     )
 
 
-def sync_mcp():
+def claimed(servers, current):
+    names = {name.lower() for name in current}
+    return sorted(name for name in servers if name.lower() in names)
+
+
+def sync_mcp(state):
     servers = claude_mcp()
+    previous = state["mcp"]
 
     config = read(CODEX / "config.toml")
+    stale = set(previous.get("codex", [])) - set(servers)
+    if stale:
+        config = drop_toml_tables(config, "mcp_servers", stale)
+        write(CODEX / "config.toml", config)
     exists = known(tomllib.loads(config).get("mcp_servers", {}))
     block = ""
     for name, server in servers.items():
@@ -362,10 +422,16 @@ def sync_mcp():
         print("codex mcp +", name)
     if block:
         write(CODEX / "config.toml", config.rstrip("\n") + "\n" + block)
+    previous["codex"] = claimed(
+        servers, tomllib.loads(read(CODEX / "config.toml")).get("mcp_servers", {})
+    )
 
     path = OPENCODE / "opencode.jsonc"
     data = json.loads(read(path))
     current = data.setdefault("mcp", {})
+    for name in set(previous.get("opencode", [])) - set(servers):
+        if current.pop(name, None) is not None:
+            print("opencode mcp -", name)
     exists = known(current)
     for name, server in servers.items():
         if exists(name, server):
@@ -384,11 +450,15 @@ def sync_mcp():
                 entry["environment"] = server["env"]
         current[name] = entry
         print("opencode mcp +", name)
+    previous["opencode"] = claimed(servers, current)
     write(path, json.dumps(data, indent=2) + "\n")
 
     path = GEMINI / "config" / "mcp_config.json"
     data = json.loads(read(path))
     current = data.setdefault("mcpServers", {})
+    for name in set(previous.get("agy", [])) - set(servers):
+        if current.pop(name, None) is not None:
+            print("agy mcp -", name)
     exists = known(current)
     for name, server in servers.items():
         if exists(name, server):
@@ -403,15 +473,18 @@ def sync_mcp():
                 entry["env"] = server["env"]
         current[name] = entry
         print("agy mcp +", name)
+    previous["agy"] = claimed(servers, current)
     write(path, json.dumps(data, indent=2) + "\n")
 
 
 def main():
+    state = load_state()
     sync_rules()
-    sync_agents()
+    sync_agents(state)
     sync_dotagents()
-    sync_skills()
-    sync_mcp()
+    sync_skills(state)
+    sync_mcp(state)
+    write(STATE, json.dumps(state, indent=2) + "\n")
     if unmatched:
         print(
             "substitutions that matched nothing (update the tables):",
